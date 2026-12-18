@@ -60,7 +60,10 @@ public class GiftRater {
                 recorded preferences: "strong" (clearly matches), "partial" (some match or not enough
                 information), or "miss" (conflicts with a preference or clearly unwanted). Give a reason of
                 at most 14 words that names the specific preference involved. If there are no preferences,
-                rate "partial" and say more preferences would help. Return one entry per gift id.
+                rate "partial" and say more preferences would help. Think about whether the gift itself causes or
+                removes something the person dislikes: a gift that solves or avoids a disliked thing (for
+                example an unlimited plan for someone who dislikes data limits) is a match, not a conflict.
+                Return one entry per gift id.
 
                 """ + data;
 
