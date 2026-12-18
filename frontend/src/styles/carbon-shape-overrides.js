@@ -82,11 +82,13 @@ switcherTooltipSheet.replaceSync(`
   }
 `);
 
-// cds-pagination is one fixed-height row, so on a phone its items-per-page select and the page
-// buttons run past the screen edge and cannot be reached. Let the row wrap instead.
+// Carbon hides the items-per-page select and the page picker whenever cds-pagination is narrower than
+// 42rem (its own @container rule), leaving only the count and the arrows, so a phone could never reach
+// "All". Show them again and let the row wrap instead of running past the screen edge. The !important
+// beats Carbon's equally specific display:none rule, which is declared later in the same shadow root.
 const paginationSheet = new CSSStyleSheet();
 paginationSheet.replaceSync(`
-  @media (max-width: 41.99rem) {
+  @container pagination (max-width: 42rem) {
     .cds--pagination {
       flex-wrap: wrap;
       block-size: auto;
@@ -99,6 +101,14 @@ paginationSheet.replaceSync(`
       block-size: auto;
       min-block-size: 3rem;
       border-inline-start: 0;
+    }
+    .cds--pagination__left > cds-select,
+    .cds--pagination__right > cds-select {
+      display: inline-flex !important;
+    }
+    .cds--pagination__left > .cds--pagination__text,
+    .cds--pagination__right > .cds--pagination__text {
+      display: inline !important;
     }
   }
 `);

@@ -141,7 +141,8 @@
 @media (max-width: 41.99rem) {
   .page-main {
     padding: 0.75rem;
-    padding-block-end: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    /* Room under the last control so the fixed hosting badge never covers it. */
+    padding-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
