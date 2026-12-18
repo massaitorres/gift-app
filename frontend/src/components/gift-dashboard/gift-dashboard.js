@@ -77,6 +77,19 @@ export class GiftDashboard extends LitElement {
         padding-block-end: var(--cds-spacing-05, 1rem);
       }
 
+      .reminders-line {
+        display: flex;
+        align-items: center;
+        gap: var(--cds-spacing-05, 1rem);
+      }
+
+      /* Same size as the text on the old Turn on reminders button. */
+      .reminders-label {
+        font-size: 0.875rem;
+        line-height: 1.28572;
+        color: var(--cds-text-primary);
+      }
+
       .reminders-note {
         margin: var(--cds-spacing-03, 0.5rem) 0 0;
         font-size: 0.875rem;
@@ -262,15 +275,18 @@ export class GiftDashboard extends LitElement {
           ${this.remindersSupported
             ? html`<div class="reminders">
                 <!-- Carbon shows label-a while on and label-b while off. -->
-                <cds-toggle
-                  data-testid="dashboard-reminders-toggle"
-                  size="sm"
-                  label-text="Order reminders"
-                  label-a="On"
-                  label-b="Off"
-                  .toggled=${live(this.remindersOn)}
-                  @cds-toggle-changed=${(e) => this._emit("reminders-toggle", { on: e.detail.toggled })}
-                ></cds-toggle>
+                <div class="reminders-line">
+                  <span class="reminders-label">Reminders</span>
+                  <cds-toggle
+                    data-testid="dashboard-reminders-toggle"
+                    size="sm"
+                    aria-label="Reminders"
+                    label-a="On"
+                    label-b="Off"
+                    .toggled=${live(this.remindersOn)}
+                    @cds-toggle-changed=${(e) => this._emit("reminders-toggle", { on: e.detail.toggled })}
+                  ></cds-toggle>
+                </div>
                 ${this.remindersBlocked
                   ? html`<p class="reminders-note" data-testid="dashboard-reminders-blocked">Notifications are blocked in this browser. Allow them in the site settings to turn reminders on.</p>`
                   : nothing}
