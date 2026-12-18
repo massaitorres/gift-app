@@ -3,6 +3,7 @@ package com.giftapp.ai;
 import com.giftapp.entities.Gift;
 import com.giftapp.entities.Person;
 import com.giftapp.entities.PersonAttribute;
+import com.giftapp.entities.UserAttribute;
 import jakarta.json.Json;
 import jakarta.json.JsonArray;
 import jakarta.json.JsonObject;
@@ -32,6 +33,14 @@ public class GiftRater {
               "required":["giftId","rating","reason"]}}""";
 
     public static List<Rating> rate(Person person) throws IOException, InterruptedException {
+        return rate(person, null);
+    }
+
+    /**
+     * @param linked the preferences the person entered in their own account, found by matching the
+     *               person's email to a registered user; null when there is no such account.
+     */
+    public static List<Rating> rate(Person person, UserAttribute linked) throws IOException, InterruptedException {
         List<Gift> gifts = person.getGifts() == null ? List.of() : person.getGifts();
         if (gifts.isEmpty()) return List.of();
 
@@ -42,6 +51,19 @@ public class GiftRater {
         if (attrs.isEmpty()) data.append("- (none recorded)\n");
         for (PersonAttribute a : attrs) {
             data.append("- ").append(a.getAttribute_name()).append(": ").append(a.getValue()).append("\n");
+        }
+        if (linked != null) {
+            data.append("Preferences the person entered themselves:\n");
+            addIfPresent(data, "favorite color", linked.getFavoriteColor());
+            addIfPresent(data, "preferred fit", linked.getPreferredFit());
+            addIfPresent(data, "style", linked.getStyleDescription());
+            addIfPresent(data, "metal preference", linked.getMetalPreference());
+            addIfPresent(data, "favorite brands", linked.getFavoriteBrands());
+            addIfPresent(data, "favorite foods", linked.getFavoriteFoods());
+            addIfPresent(data, "favorite drinks", linked.getFavoriteDrinks());
+            addIfPresent(data, "likes", linked.getLikes());
+            addIfPresent(data, "dislikes", linked.getDislikes());
+            addIfPresent(data, "interests", linked.getInterests());
         }
         data.append("Gifts:\n");
         for (Gift g : gifts) {
@@ -81,5 +103,9 @@ public class GiftRater {
         if (CACHE.size() > 500) CACHE.clear();
         CACHE.put(cacheKey, out);
         return out;
+    }
+
+    private static void addIfPresent(StringBuilder data, String label, String value) {
+        if (value != null && !value.isBlank()) data.append("- ").append(label).append(": ").append(value).append("\n");
     }
 }
