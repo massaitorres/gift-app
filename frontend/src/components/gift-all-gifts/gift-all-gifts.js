@@ -14,7 +14,9 @@ import { notificationTheme } from "../../styles/notification-theme.js";
 import { pageContentStyles } from "../../styles/page-content.js";
 import { summarize } from "./all-gifts-model.js";
 
-const PAGE_SIZES = [5, 10, 20];
+// "All" is a page size big enough to hold every gift, so the list becomes one long scroll.
+const ALL_GIFTS = 100000;
+const PAGE_SIZES = [5, 10, 20, ALL_GIFTS];
 const STATUS_FILTERS = {
   all: () => true,
   unpurchased: (date) => date.status !== "purchased",
@@ -93,6 +95,14 @@ export class GiftAllGifts extends LitElement {
       .list {
         display: flex;
         flex-direction: column;
+        min-inline-size: 0;
+      }
+
+      /* On a phone the page controls are wider than the screen; scroll them sideways instead of
+         clipping the next and previous buttons. */
+      cds-pagination {
+        max-inline-size: 100%;
+        overflow-x: auto;
       }
 
       @media (max-width: 66rem) {
@@ -239,7 +249,7 @@ export class GiftAllGifts extends LitElement {
           @cds-pagination-changed-current=${this._onPagination}
           @cds-page-sizes-select-changed=${this._onPagination}
         >
-          ${PAGE_SIZES.map((size) => html`<cds-select-item value=${size}>${size}</cds-select-item>`)}
+          ${PAGE_SIZES.map((size) => html`<cds-select-item value=${size}>${size === ALL_GIFTS ? "All" : size}</cds-select-item>`)}
         </cds-pagination>
       </div>
     `;
