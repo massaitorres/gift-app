@@ -1,7 +1,9 @@
 import { LitElement, html, css, nothing } from "lit";
+import { live } from "lit/directives/live.js";
 import "@carbon/web-components/es/components/inline-loading/index.js";
 import "@carbon/web-components/es/components/notification/index.js";
 import "@carbon/web-components/es/components/button/index.js";
+import "@carbon/web-components/es/components/toggle/index.js";
 import { iconLoader } from "@carbon/web-components/es/globals/internal/icon-loader.js";
 import GiftPictogram from "@carbon/pictograms/es/gift/index.js";
 import ShoppingCartPictogram from "@carbon/pictograms/es/shopping--cart/index.js";
@@ -61,16 +63,24 @@ export class GiftDashboard extends LitElement {
     // Assistant buy plan by gift id: { [giftId]: { buyBy, daysLeft, stores } }. Optional.
     buyPlan: { attribute: false },
     // Shown when the browser can notify but the user has not chosen yet.
-    canAskReminders: { type: Boolean },
+    remindersSupported: { type: Boolean },
+    remindersOn: { type: Boolean },
+    remindersBlocked: { type: Boolean },
   };
 
   static styles = [
     notificationTheme,
     pageContentStyles,
     css`
-      /* Same gap under the reminders button as under a row's store links, before the next rule. */
+      /* Same gap under the reminders toggle as under a row's store links, before the next rule. */
       .reminders {
         padding-block-end: var(--cds-spacing-05, 1rem);
+      }
+
+      .reminders-note {
+        margin: var(--cds-spacing-03, 0.5rem) 0 0;
+        font-size: 0.875rem;
+        color: var(--cds-text-secondary);
       }
 
       .grid {
@@ -100,7 +110,9 @@ export class GiftDashboard extends LitElement {
     this.wishlist = [];
     this.wishlistError = "";
     this.buyPlan = {};
-    this.canAskReminders = false;
+    this.remindersSupported = false;
+    this.remindersOn = false;
+    this.remindersBlocked = false;
   }
 
   _emit(name, detail) {
@@ -247,9 +259,21 @@ export class GiftDashboard extends LitElement {
           ?disabled=${this.loading}
         >
           ${iconLoader(ShoppingCartPictogram, { slot: "icon", width: 32, height: 32, "aria-hidden": "true" , fill: "white"})}
-          ${this.canAskReminders
-            ? html`<div class="reminders"><cds-button data-testid="dashboard-reminders-button" kind="tertiary" size="sm"
-                @click=${() => this._emit("enable-reminders")}>Turn on reminders</cds-button></div>`
+          ${this.remindersSupported
+            ? html`<div class="reminders">
+                <cds-toggle
+                  data-testid="dashboard-reminders-toggle"
+                  size="sm"
+                  label-text="Order reminders"
+                  label-a="Off"
+                  label-b="On"
+                  .toggled=${live(this.remindersOn)}
+                  @cds-toggle-changed=${(e) => this._emit("reminders-toggle", { on: e.detail.toggled })}
+                ></cds-toggle>
+                ${this.remindersBlocked
+                  ? html`<p class="reminders-note" data-testid="dashboard-reminders-blocked">Notifications are blocked in this browser. Allow them in the site settings to turn reminders on.</p>`
+                  : nothing}
+              </div>`
             : nothing}
           ${toBuy.slice(0, MAX_ROWS).map(
             (g, i) => html`

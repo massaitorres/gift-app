@@ -8,13 +8,45 @@ export function remindersSupported() {
   return typeof Notification !== "undefined" && "serviceWorker" in navigator;
 }
 
-export function canAskReminders() {
-  return remindersSupported() && Notification.permission === "default";
+const PREF_KEY = "giftRemindersOn";
+
+function readPref() {
+  try {
+    return localStorage.getItem(PREF_KEY);
+  } catch {
+    return null;
+  }
 }
 
-export async function enableReminders() {
-  if (!remindersSupported()) return "unsupported";
-  return Notification.requestPermission();
+function writePref(on) {
+  try {
+    localStorage.setItem(PREF_KEY, on ? "1" : "0");
+  } catch {
+    /* storage unavailable: the toggle still works for this visit */
+  }
+}
+
+/** On when the browser allows notifications and the person has not switched reminders off. */
+export function remindersOn() {
+  return remindersSupported() && Notification.permission === "granted" && readPref() !== "0";
+}
+
+/** True when the browser itself blocks notifications; only the browser's site settings can undo that. */
+export function remindersBlocked() {
+  return remindersSupported() && Notification.permission === "denied";
+}
+
+/** Turns reminders on or off. Returns "on", "off" or "blocked". */
+export async function setReminders(on) {
+  if (!remindersSupported()) return "off";
+  if (!on) {
+    writePref(false);
+    return "off";
+  }
+  const permission = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (permission !== "granted") return "blocked";
+  writePref(true);
+  return "on";
 }
 
 function sentToday() {
@@ -43,7 +75,7 @@ export function dueReminders(plan, alreadySent = []) {
 
 /** Shows one notification per newly due gift, at most once a day each. */
 export async function showDueReminders(plan) {
-  if (!remindersSupported() || Notification.permission !== "granted") return;
+  if (!remindersOn()) return;
   const sent = sentToday();
   const due = dueReminders(plan, sent);
   if (!due.length) return;

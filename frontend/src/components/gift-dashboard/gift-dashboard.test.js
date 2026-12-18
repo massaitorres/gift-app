@@ -175,3 +175,31 @@ describe("gift-dashboard", () => {
     expect(dashboard.success).toBe("");
   });
 });
+
+describe("reminders toggle", () => {
+  it("stays in the Gifts to Buy card whether reminders are on or off, and reports changes", async () => {
+    const dashboard = await renderDashboard({ user, wishlist, remindersSupported: true, remindersOn: false });
+    const toggle = () => dashboard.shadowRoot.querySelector('[data-testid="dashboard-reminders-toggle"]');
+    expect(toggle()).not.toBeNull();
+    const handler = vi.fn();
+    dashboard.addEventListener("reminders-toggle", handler);
+    toggle().dispatchEvent(
+      new CustomEvent("cds-toggle-changed", { bubbles: true, composed: true, detail: { toggled: true } })
+    );
+    expect(handler.mock.calls[0][0].detail).toEqual({ on: true });
+    dashboard.remindersOn = true;
+    await dashboard.updateComplete;
+    expect(toggle()).not.toBeNull();
+    expect(toggle().toggled).toBe(true);
+  });
+
+  it("is hidden when the browser cannot show notifications", async () => {
+    const dashboard = await renderDashboard({ user, wishlist, remindersSupported: false });
+    expect(dashboard.shadowRoot.querySelector('[data-testid="dashboard-reminders-toggle"]')).toBeNull();
+  });
+
+  it("explains a browser block", async () => {
+    const dashboard = await renderDashboard({ user, wishlist, remindersSupported: true, remindersBlocked: true });
+    expect(dashboard.shadowRoot.querySelector('[data-testid="dashboard-reminders-blocked"]')).not.toBeNull();
+  });
+});
