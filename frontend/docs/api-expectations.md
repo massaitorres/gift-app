@@ -1,14 +1,14 @@
 # API expectations (Frontend → Backend)
 
-This is what the Frontend expects from the Open Liberty backend, and what the backend currently provides. It's **expectations plus a snapshot of today's behavior, not a finalized contract**; resource shapes are defined by the entity and resource classes under `src/main/java/edu/oswego/csc480/`, so check them before relying on a detail here. Update this doc when endpoints or shapes change.
+This is what the Frontend expects from the Open Liberty backend, and what the backend currently provides. It's **expectations plus a snapshot of today's behavior, not a finalized contract**; resource shapes are defined by the entity and resource classes under `src/main/java/com/giftapp/`, so check them before relying on a detail here. Update this doc when endpoints or shapes change.
 
 ## Environments
 
 | Environment | Frontend | Backend API base URL |
 | --- | --- | --- |
 | Local | `http://localhost:5173` (`npm run dev`) | `http://localhost:9080/gift-app/api` (`mvn liberty:dev`) |
-| Production | `https://gift-app-project.netlify.app` (Netlify) | `https://gift-app-rppl.onrender.com/gift-app/api` (Render) |
-| Netlify Deploy Preview | `https://deploy-preview-<n>--gift-app-project.netlify.app` | Not supported: the backend's CORS allows only the production origin |
+| Production | `https://agentic-gift-app.netlify.app` (Netlify) | `https://family-gift-agent.onrender.com/gift-app/api` (Render) |
+| Netlify Deploy Preview | `https://deploy-preview-<n>--agentic-gift-app.netlify.app` | Not supported: the backend's CORS allows only the production origin |
 
 All API paths are under the `/gift-app` context root and the `/api` JAX-RS application path. For example the health check is `GET /gift-app/api/ping`.
 
@@ -17,9 +17,9 @@ All API paths are under the `/gift-app` context root and the `/api` JAX-RS appli
 The frontend is a decoupled SPA served separately from Open Liberty. The browser calls `/api` on the frontend's own origin (`src/api/client.js`), and the dev server or Netlify forwards the request to the backend. This keeps the `SameSite=Strict` login cookie same-site.
 
 - **Local CORS:** the Maven build sets `cors.allowed.domain` to `http://localhost:5173` (the Vite dev origin) in `pom.xml`.
-- **Production CORS:** Render's `FRONTEND_ORIGIN` environment variable is the single allowed origin (the production Netlify URL, no trailing slash). Liberty's `cors` element in `server.xml` reads it through `cors.allowed.domain`. Netlify Deploy Previews and branch deploys have other origins, so do not rely on them for API calls. Do not allow all origins. See the [ADR: Deployment Target](../../../../wiki/ADR-Deployment-Target).
+- **Production CORS:** Render's `FRONTEND_ORIGIN` environment variable is the single allowed origin (the production Netlify URL, no trailing slash). Liberty's `cors` element in `server.xml` reads it through `cors.allowed.domain`. Netlify Deploy Previews and branch deploys have other origins, so do not rely on them for API calls. Do not allow all origins. See the ADR: Deployment Target.
 - **Local development:** requests go to the same origin under `/api`. Vite forwards them to `http://localhost:9080/gift-app/api`, even when a local `.env` still contains the old direct API URL.
-- **Production routing:** the `/api/*` redirect in `/netlify.toml` proxies to `https://gift-app-rppl.onrender.com/gift-app/api/*`. `VITE_API_BASE_URL` is not read by the frontend.
+- **Production routing:** the `/api/*` redirect in `/netlify.toml` proxies to `https://family-gift-agent.onrender.com/gift-app/api/*`. `VITE_API_BASE_URL` is not read by the frontend.
 
 ## Auth
 
@@ -84,7 +84,7 @@ its key), or more than one server instance.
 
 - JSON in, JSON out.
 - Login errors use `{ "message": "..." }` with a real HTTP status. Other resources do not yet share one error shape; prefer the HTTP status code and treat bodies as optional until Backend standardizes this.
-- Resource shapes (gift, person, user, and so on) come from the entity classes and the database schema ([ADR: Database](../../../../wiki/ADR-Database)), which is Backend's call in coordination with Requirements.
+- Resource shapes (gift, person, user, and so on) come from the entity classes and the database schema (ADR: Database).
 - The UI shows a status as `Wanted` or `Received`; `src/api/gift-status.js` translates to and from the backend's `stage` (`updated` or `purchased`).
 - Pages and the wishlist API (`src/api/wishlist.js`) read the signed-in user's ID from `getUserId()` in `src/auth/token-store.js`, which login and signup fill from the `userId` in the response.
 

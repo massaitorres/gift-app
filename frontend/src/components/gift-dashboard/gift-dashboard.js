@@ -1,12 +1,14 @@
 import { LitElement, html, css, nothing } from "lit";
 import "@carbon/web-components/es/components/inline-loading/index.js";
 import "@carbon/web-components/es/components/notification/index.js";
+import "@carbon/web-components/es/components/button/index.js";
 import { iconLoader } from "@carbon/web-components/es/globals/internal/icon-loader.js";
 import GiftPictogram from "@carbon/pictograms/es/gift/index.js";
 import ShoppingCartPictogram from "@carbon/pictograms/es/shopping--cart/index.js";
 import "./dashboard-card.js"; // adjust paths to wherever you save these
 import "./dashboard-row.js";
 import { routes } from "../../config/routes.js";
+import { buyByText } from "../../api/assistant.js";
 import { notificationTheme } from "../../styles/notification-theme.js";
 import { pageContentStyles } from "../../styles/page-content.js";
 
@@ -56,6 +58,10 @@ export class GiftDashboard extends LitElement {
     successCard: { type: String },
     wishlist: { attribute: false },
     wishlistError: { type: String },
+    // Assistant buy plan by gift id: { [giftId]: { buyBy, daysLeft, stores } }. Optional.
+    buyPlan: { attribute: false },
+    // Shown when the browser can notify but the user has not chosen yet.
+    canAskReminders: { type: Boolean },
   };
 
   static styles = [
@@ -88,6 +94,8 @@ export class GiftDashboard extends LitElement {
     this.successCard = "people"; // where focus goes when the success message is closed
     this.wishlist = [];
     this.wishlistError = "";
+    this.buyPlan = {};
+    this.canAskReminders = false;
   }
 
   _emit(name, detail) {
@@ -234,6 +242,10 @@ export class GiftDashboard extends LitElement {
           ?disabled=${this.loading}
         >
           ${iconLoader(ShoppingCartPictogram, { slot: "icon", width: 32, height: 32, "aria-hidden": "true" , fill: "white"})}
+          ${this.canAskReminders
+            ? html`<cds-button data-testid="dashboard-reminders-button" kind="tertiary" size="sm"
+                @click=${() => this._emit("enable-reminders")}>Turn on reminders</cds-button>`
+            : nothing}
           ${toBuy.slice(0, MAX_ROWS).map(
             (g, i) => html`
               <dashboard-row
@@ -244,6 +256,8 @@ export class GiftDashboard extends LitElement {
                 ?disabled=${this.pendingGiftIds.includes(g.id)}
                 heading=${g.name}
                 subtitle=${formatDate(g.occasion?.date)}
+                note=${buyByText(this.buyPlan?.[g.id])}
+                .links=${Object.entries(this.buyPlan?.[g.id]?.stores ?? {}).map(([label, href]) => ({ label, href }))}
                 @item-toggle=${(e) =>
                   this._emit("gift-toggle", { gift: g, checked: e.detail.checked })}
               ></dashboard-row>

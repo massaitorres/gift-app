@@ -10,6 +10,8 @@ import "@carbon/web-components/es/components/select/index.js";
 import "@carbon/web-components/es/components/checkbox/index.js";
 import "@carbon/web-components/es/components/popover/index.js";
 import "@carbon/web-components/es/components/notification/index.js";
+import "@carbon/web-components/es/components/tag/index.js";
+import { fitLabel, fitTagType } from "../../api/assistant.js";
 
 // Defaults for a new item, and for rows that have no value stored. The added date is not saved yet.
 export const itemDefaults = { priority: "Medium", status: "Wanted", added: "" };
@@ -172,10 +174,10 @@ export class WishlistTable extends LitElement {
       ${this.loading ? html`<p role="status" data-testid="wishlist-loading">Loading wish list…</p>` : nothing}
       ${!this.loading && !this.error && !rows.length ? html`<p role="status" data-testid="wishlist-empty-message">${this.items.length ? "No matching items. Try another search or reset the filters." : this.emptyMessage}</p>` : nothing}
       <div class="scroll"><cds-table data-testid="wishlist-table" aria-label="My wish list">
-        <cds-table-head><cds-table-header-row>${["Item", "Priority", "Status", "Added"].map(label => html`<cds-table-header-cell>${label}</cds-table-header-cell>`)}</cds-table-header-row></cds-table-head>
+        <cds-table-head><cds-table-header-row>${["Item", "Priority", "Status", "Added", ...(rows.some(r => r.fit) ? ["Fit"] : [])].map(label => html`<cds-table-header-cell>${label}</cds-table-header-cell>`)}</cds-table-header-row></cds-table-head>
         <cds-table-body>${rows.slice((page - 1) * this._pageSize, page * this._pageSize).map((item, index) => {
           return html`<cds-table-row data-testid="wishlist-row-${item.id ?? index}"><cds-table-cell>${item.giftName}</cds-table-cell><cds-table-cell>${item.priority}</cds-table-cell>
-            <cds-table-cell>${item.status}</cds-table-cell><cds-table-cell>${this._date(item.added)}</cds-table-cell></cds-table-row>`;
+            <cds-table-cell>${item.status}</cds-table-cell><cds-table-cell>${this._date(item.added)}</cds-table-cell>${rows.some(r => r.fit) ? html`<cds-table-cell data-testid="wishlist-fit-${item.id ?? index}">${item.fit ? html`<cds-tag type=${fitTagType(item.fit.rating)} size="sm">${fitLabel(item.fit.rating)}</cds-tag> <span class="fit-reason">${item.fit.reason}</span>` : ""}</cds-table-cell>` : ""}</cds-table-row>`;
         })}</cds-table-body></cds-table>
       <cds-pagination data-testid="wishlist-pagination" items-per-page-text="Items per page:" .page=${page} .pageSize=${this._pageSize} .totalItems=${rows.length}
         @cds-pagination-changed-current=${event => { this._page = event.detail.page; }}

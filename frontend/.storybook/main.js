@@ -4,7 +4,6 @@ const config = {
   addons: [
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
-    "happo/storybook/preset",
   ],
   framework: {
     name: "@storybook/web-components-vite",

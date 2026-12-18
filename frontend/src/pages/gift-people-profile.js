@@ -4,6 +4,7 @@ import "../components/gift-people-profile/gift-people-profile.js";
 import { apiFetch } from "../api/client.js";
 import { toGiftStatus } from "../api/gift-status.js";
 import { postOnce } from "../api/idempotency.js";
+import { loadGiftRatings } from "../api/assistant.js";
 import {
   getUserId,
   clearAccessToken,
@@ -56,7 +57,7 @@ async function handleGiftSave(event) {
   table.saving = false;
   await table.closeEditor();
   table.saveSuccess = `"${gift.giftName}" was added to the list.`;
-  await loadProfile();
+  await loadProfile().then(loadRatings);
 }
 
 async function handlePersonDelete() {
@@ -119,7 +120,20 @@ async function loadProfile() {
   }
 }
 
+// Ratings are advisory and can be slow or unavailable, so they load after the list is shown and
+// any failure just leaves the Fit column out.
+async function loadRatings() {
+  const userId = getUserId();
+  if (!userId || !personId || !/^\d+$/.test(personId)) return;
+  try {
+    const list = await loadGiftRatings(userId, personId);
+    profile.ratings = Object.fromEntries((list ?? []).map((r) => [r.giftId, r]));
+  } catch {
+    profile.ratings = {};
+  }
+}
+
 profile.addEventListener("wishlist-save", handleGiftSave);
 profile.addEventListener("person-delete", handlePersonDelete);
 
-loadProfile();
+loadProfile().then(loadRatings);

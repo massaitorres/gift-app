@@ -4,7 +4,7 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>edu.oswego.csc480</groupId>
+    <groupId>com.giftapp</groupId>
     <artifactId>gift-app</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
@@ -18,7 +18,7 @@
 
         <liberty.var.http.port>9080</liberty.var.http.port>
         <liberty.var.https.port>9443</liberty.var.https.port>
-        <liberty.var.jwt.issuer>https://gift-app.oswego.edu</liberty.var.jwt.issuer>
+        <liberty.var.jwt.issuer>https://agentic-gift-app.netlify.app</liberty.var.jwt.issuer>
         <liberty.var.app.context.root>gift-app</liberty.var.app.context.root>
         <liberty.var.cors.allowed.domain>http://localhost:5173</liberty.var.cors.allowed.domain>
 

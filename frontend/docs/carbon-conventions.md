@@ -1,10 +1,6 @@
 # Carbon conventions
 
-> **Wiki candidate:** This is a longer team convention guide. Keep the wiki as the source of truth
-> for the rationale and shared Carbon decisions; keep this file focused on details needed while
-> editing frontend code.
-
-How we use [Carbon Design System](https://carbondesignsystem.com/) in this project. See the wiki's [ADR: Frontend Framework](../../../../wiki/ADR-Frontend-Framework) for why we picked this over React+Carbon or a framework.
+How we use [Carbon Design System](https://carbondesignsystem.com/) in this project. We use Web Components rather than React+Carbon or another framework so the UI stays framework-free and standards-based.
 
 ## Package
 
@@ -40,8 +36,7 @@ For the dark variant, use `class="cds--g100" data-carbon-theme="brand-dark"` on 
 
 The `white` theme is the default markup; `data-carbon-theme="brand"` on `<body>` is all a page needs, with no extra `cds--*` theme class. Changing the dark palette itself (`brand-theme-dark.css`) is a design decision, so loop in Shauna first.
 
-**Checking dark.** `npm run test:storybook:dark` runs every story in the dark theme and fails on `color-contrast` violations, and `npm run test:e2e` runs the same axe rule on every page in both themes, with components composed on the real page background (`e2e/theme.spec.js`) (the normal `test:storybook` run does not fail on accessibility findings, so this is what protects dark contrast). Never hardcode a color in a component: a hex that works on a light surface is the usual cause of a dark failure, so use a token such as `var(--cds-layer-01)`. For a disabled control, exempt only that story as described in `AGENTS.md` ("Accessibility test exceptions"). Happo only captures the default light theme.
-
+**Checking dark.** `npm run test:storybook:dark` runs every story in the dark theme and fails on `color-contrast` violations, and `npm run test:e2e` runs the same axe rule on every page in both themes, with components composed on the real page background (`e2e/theme.spec.js`) (the normal `test:storybook` run does not fail on accessibility findings, so this is what protects dark contrast). Never hardcode a color in a component: a hex that works on a light surface is the usual cause of a dark failure, so use a token such as `var(--cds-layer-01)`. For a disabled control, exempt only that story as described in `AGENTS.md` ("Accessibility test exceptions").
 ## Carbon first
 
 Our `gift-*` components are compositions of Carbon components, not replacements for them. Order of
@@ -73,7 +68,7 @@ html`<div class="live-region" aria-live="polite">
 
 ## JavaScript, not TypeScript (for now)
 
-Per the ADR, we're starting with plain JavaScript since the team is new to JS itself. `@carbon/web-components` works fine from JS — you just don't get compile-time type checking on component props. If in doubt about a component's expected attribute values, check its `.d.ts` file in `node_modules/@carbon/web-components` or the component's page on carbondesignsystem.com.
+We use plain JavaScript. `@carbon/web-components` works fine from JS — you just don't get compile-time type checking on component props. If in doubt about a component's expected attribute values, check its `.d.ts` file in `node_modules/@carbon/web-components` or the component's page on carbondesignsystem.com.
 
 ## Stories
 

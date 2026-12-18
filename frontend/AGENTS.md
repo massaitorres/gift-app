@@ -6,7 +6,7 @@ top. Our own `gift-*` components are almost always **compositions of Carbon  com
 replacements for them. Read this before creating or editing any component.
 
 Why: Carbon provides the accessibility behavior (ARIA roles, keyboard handling, focus management,
-contrast) that this course requires. A hand-built element throws that away. `<gift-side-nav>` was
+contrast) that the app relies on. A hand-built element throws that away. `<gift-side-nav>` was
 originally built from raw `<nav>`/`<a>` and was rebuilt on `cds-side-nav` for exactly this reason.
 
 ## Adding a page
@@ -263,10 +263,7 @@ saying why. See `gift-login-form.stories.js`. Don't turn off other rules or exem
 `aria-readonly="false"` on the fieldset and each radio input, which axe's `aria-allowed-attr` rule
 rejects (3 violations per group). We can't change it from outside the shadow root. In any story that
 renders a radio group (including inside a `gift-modal`), disable only `aria-allowed-attr` with
-`parameters.a11y.config.rules` **and** set `parameters.happo.targets: ["chrome-large"]`, because
-Happo's `accessibility` target (run locally with `npm run happo:a11y`, not in CI) ignores the a11y config. Import `carbonRadioAriaReadonly` from
-`stories/helpers/a11y.js`. Renaming or adding a story shows these as "new" violations in Happo until
-the exemption is on it.
+`parameters.a11y.config.rules`. Import `carbonRadioAriaReadonly` from `stories/helpers/a11y.js`.
 
 `npm run lint:carbon` fails if a component imports neither a Carbon component nor another `gift-*`
 component (a page that only composes existing `gift-*` components needs no exemption), or renders a raw
@@ -289,5 +286,3 @@ attribute. The check is `scripts/check-carbon-attributes.mjs`.
 - `docs/frontend-testing.md`: testing approach
 - `docs/carbon-conventions.md#test-hooks-data-testid`: add `data-testid` hooks to new UI (naming rules)
 - `e2e/README.md`: Playwright end-to-end tests
-- Wiki (rationale): ADR-Frontend-Framework, Carbon-Design-System-in-Figma, Storybook-Guide
-- Per course policy, say in the PR that an AI tool was used and for what. You own the result.

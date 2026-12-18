@@ -78,7 +78,7 @@ export const Unauthenticated = {
     `),
 };
 
-// The Navigation frame (Usability-Team-Figma-File 1323:4981): header, the gift-side-nav component and an
+// The Navigation frame (design file): header, the gift-side-nav component and an
 // empty .page-main region. Page content frames other than the Dashboard are not built yet.
 export const Authenticated = {
   render: () =>

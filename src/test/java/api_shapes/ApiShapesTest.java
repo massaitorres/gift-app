@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  * Needs no server and no database.
  */
 class ApiShapesTest {
-    private static final String ENTITIES = "edu.oswego.csc480.entities.";
+    private static final String ENTITIES = "com.giftapp.entities.";
     private static final Path SHAPES_FILE = Path.of("api-shapes.json");
 
     /** Entity class name, as written in api-shapes.json. Add a line here when a response gets a new type. */

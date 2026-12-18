@@ -34,9 +34,9 @@ Netlify Deploy Previews and branch deploys are not supported against this backen
    | Name | Value |
    | --- | --- |
    | `POSTGRES_PASSWORD` | Existing Neon password, provided privately |
-   | `FRONTEND_ORIGIN` | `https://gift-app-project.netlify.app` |
+   | `FRONTEND_ORIGIN` | `https://agentic-gift-app.netlify.app` |
    | `KEYSTORE_PASSWORD` | A newly generated strong secret |
-   | `JWT_ISSUER` | A stable issuer matching token validation; current backend uses `https://gift-app.oswego.edu` |
+   | `JWT_ISSUER` | A stable issuer matching token validation; current backend uses `https://agentic-gift-app.netlify.app` |
    | `PORT` | `10000` |
 
 5. Set health check path to `/gift-app/api/ping` and deploy. Confirm it returns

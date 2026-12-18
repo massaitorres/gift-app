@@ -21,6 +21,8 @@ const deleteTestIds = {
 export class GiftingPeopleProfile extends LitElement {
   static properties = {
     person: { attribute: false },
+    // Assistant ratings by gift id: { [giftId]: { rating, reason } }. Optional; the list works without it.
+    ratings: { attribute: false },
     loading: { type: Boolean },
     error: { type: String },
     saving: { type: Boolean },
@@ -117,6 +119,7 @@ export class GiftingPeopleProfile extends LitElement {
   constructor() {
     super();
     this.person = null;
+    this.ratings = {};
     this.loading = true;
     this.error = "";
     this.saving = false;
@@ -215,6 +218,7 @@ export class GiftingPeopleProfile extends LitElement {
         giftName: gift.giftName ?? gift.name ?? "",
         value: gift.value ?? gift.price ?? 0,
         status: toStatusLabel(gift.status),
+        fit: this.ratings?.[gift.id] ?? null,
       };
     });
 

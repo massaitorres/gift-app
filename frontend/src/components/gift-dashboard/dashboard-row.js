@@ -1,6 +1,7 @@
 import { LitElement, html, css } from "lit";
 import "@carbon/web-components/es/components/checkbox/index.js";
 import "@carbon/web-components/es/components/icon-button/index.js";
+import "@carbon/web-components/es/components/link/index.js";
 import { iconLoader } from "@carbon/web-components/es/globals/internal/icon-loader.js";
 import ArrowRight32 from "@carbon/icons/es/arrow--right/32.js";
 import "../../styles/brand-theme.css";
@@ -11,6 +12,9 @@ export class DashboardRow extends LitElement {
   static properties = {
     heading: { type: String },
     subtitle: { type: String },
+    // Optional second line (for example a buy-by deadline) and store links: [{ label, href }].
+    note: { type: String },
+    links: { attribute: false },
     variant: { type: String },   // "link" | "checkbox"
     checked: { type: Boolean },
     disabled: { type: Boolean },
@@ -34,6 +38,19 @@ export class DashboardRow extends LitElement {
       font-size: 1.5rem;
       line-height: normal;
     }
+    .note {
+      display: block;
+      padding-inline-start: var(--cds-spacing-05, 1rem);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cds-spacing-04, 0.75rem);
+      padding-inline-start: var(--cds-spacing-05, 1rem);
+      font-size: 0.8125rem;
+    }
     .sub {
       display: block;
       padding-inline-start: var(--cds-spacing-05, 1rem);
@@ -47,6 +64,8 @@ export class DashboardRow extends LitElement {
     this.variant = "link";
     this.checked = false;
     this.disabled = false;
+    this.note = "";
+    this.links = [];
   }
 
   _toggle(e) {
@@ -65,6 +84,10 @@ export class DashboardRow extends LitElement {
         <div>
           <span class="title">${this.heading}</span>
           <span class="sub">${this.subtitle}</span>
+          ${this.note ? html`<span class="note" data-testid="${this.testId}-note">${this.note}</span>` : ""}
+          ${this.links?.length
+            ? html`<span class="links">${this.links.map((l) => html`<cds-link href=${l.href} target="_blank" rel="noopener noreferrer">${l.label}</cds-link>`)}</span>`
+            : ""}
         </div>
         ${this.variant === "checkbox"
           ? html`<cds-checkbox data-testid="${this.testId}-checkbox" hide-label label-text="Mark ${this.heading} purchased"

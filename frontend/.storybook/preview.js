@@ -1,5 +1,4 @@
 import "@carbon/styles/css/styles.css";
-import "happo/storybook/register";
 import axe from "axe-core";
 import { html } from "lit";
 import "../src/styles/fonts.css";
@@ -31,7 +30,7 @@ const THEMES = {
 // the themed background, otherwise light text has nothing dark behind it.
 const showsPageBackground = (title) => /^Foundations\/|(^|\/)[^/]*(Tile|Card)/.test(title);
 
-// The toolbar theme a run starts with. Stays "light" (what Happo captures). The dark accessibility
+// The toolbar theme a run starts with. Stays "light". The dark accessibility
 // run sets VITE_STORYBOOK_THEME=dark (npm run test:storybook:dark) so axe checks dark contrast too.
 const startingTheme = ["light", "dark", "system"].includes(import.meta.env.VITE_STORYBOOK_THEME)
   ? import.meta.env.VITE_STORYBOOK_THEME

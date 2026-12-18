@@ -1,8 +1,8 @@
 package resource_tests;
 
-import edu.oswego.csc480.entities.User;
-import edu.oswego.csc480.repositories.UserRepository;
-import edu.oswego.csc480.rest.gift_service.UserResource;
+import com.giftapp.entities.User;
+import com.giftapp.repositories.UserRepository;
+import com.giftapp.rest.gift_service.UserResource;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -112,9 +112,9 @@ public class UserResourceTest {
         existing.setFirstName("Ada");
         existing.setEmail("ada@example.com");
         existing.setPasswordHash("stored-hash");
-        existing.setPeople(new java.util.ArrayList<>(List.of(new edu.oswego.csc480.entities.Person())));
-        existing.setWishlist(new java.util.ArrayList<>(List.of(new edu.oswego.csc480.entities.UserWishedItem())));
-        existing.setAttributes(new java.util.ArrayList<>(List.of(new edu.oswego.csc480.entities.UserAttribute())));
+        existing.setPeople(new java.util.ArrayList<>(List.of(new com.giftapp.entities.Person())));
+        existing.setWishlist(new java.util.ArrayList<>(List.of(new com.giftapp.entities.UserWishedItem())));
+        existing.setAttributes(new java.util.ArrayList<>(List.of(new com.giftapp.entities.UserAttribute())));
 
         User change = new User();
         change.setFirstName("Augusta");

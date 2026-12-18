@@ -10,6 +10,8 @@ import { routes } from "../config/routes.js";
 import "../components/gift-wishlist-table/gift-wishlist-table.js";
 import { giftUpdatedMessage } from "../components/gift-all-gifts/all-gifts-model.js";
 import { loadWishlist, saveWishlistItem } from "../api/wishlist.js";
+import { loadBuyPlan } from "../api/assistant.js";
+import { canAskReminders, enableReminders, showDueReminders } from "../app/reminders.js";
 
 const dashboard = document.querySelector("gift-dashboard");
 const addGiftModal = document.getElementById("add-gift-modal");
@@ -26,6 +28,7 @@ async function loadData() {
 
     addGiftModal.people = userData.people ?? [];
     await refreshWishlist();
+    refreshBuyPlan(); // advisory: runs after the page is shown and never blocks it
   } catch (error) {
     if (error.status === 401) {
       clearAccessToken();
@@ -121,6 +124,18 @@ async function saveFromModal(modal, card, save, failure) {
   return true;
 }
 
+// Buy-by dates and store links from the assistant. Failure just leaves the cards as they were.
+async function refreshBuyPlan() {
+  try {
+    const plan = await loadBuyPlan(getUserId());
+    dashboard.buyPlan = Object.fromEntries((plan ?? []).map((p) => [p.giftId, p]));
+    dashboard.canAskReminders = canAskReminders();
+    await showDueReminders(plan);
+  } catch {
+    dashboard.buyPlan = {};
+  }
+}
+
 async function refreshWishlist() {
   try {
     dashboard.wishlist = await loadWishlist();
@@ -167,6 +182,11 @@ function openModal(modal) {
 }
 
 dashboard.addEventListener("gift-toggle", toggleGift);
+dashboard.addEventListener("enable-reminders", async () => {
+  await enableReminders();
+  dashboard.canAskReminders = canAskReminders();
+  refreshBuyPlan();
+});
 dashboard.addEventListener("add-gift", () => openModal(addGiftModal));
 dashboard.addEventListener("add-person", () => openModal(addPersonModal));
 dashboard.addEventListener("person-select", (event) => {

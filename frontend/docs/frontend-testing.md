@@ -1,11 +1,9 @@
 # Frontend testing (unit + component)
 
-How to write and run the frontend's local unit/component tests. This covers what Full Stack owns:
+How to write and run the frontend's local unit/component tests. This covers
 logic in `src/api/` and behavior of the Web Components in `src/components/`. It does not cover
-QA's end-to-end, smoke, or regression testing. Storybook's `npm run test:a11y` / whichever visual
-regression tool the team adopts remain the accessibility/visual-regression layer; the Vitest "storybook" project below is a third,
-narrower thing — it just confirms every story still renders — see [carbon-conventions.md](carbon-conventions.md)
-and the wiki's [Frontend CI Proposal](../../../wiki/Frontend-CI-Proposal).
+end-to-end tests, which live in `e2e/`. Storybook's `npm run test:a11y` remains the accessibility layer; the Vitest "storybook" project below is a third,
+narrower thing — it just confirms every story still renders — see [carbon-conventions.md](carbon-conventions.md).
 
 This setup runs as **two Vitest projects** (`vite.config.js` → `test.projects`):
 
@@ -23,8 +21,7 @@ This setup runs as **two Vitest projects** (`vite.config.js` → `test.projects`
 ## Before you start: prerequisites
 
 Testing a Web Component assumes you already understand what a Web Component *is* (custom elements,
-shadow DOM, slots). If you haven't done the [Front-End team onboarding](../../../wiki/Team-Front-End)
-reading yet — especially the Web Components course — do that first. Trying to learn shadow DOM and
+shadow DOM, slots). If you are new to them, read an introduction to Web Components first. Trying to learn shadow DOM and
 testing at the same time is harder than doing them one at a time.
 
 ## Tools
@@ -172,21 +169,6 @@ stable selectors through `data-testid` hooks; see
 [Test hooks](carbon-conventions.md#test-hooks-data-testid). Unit tests, Storybook story tests and e2e
 tests are separate layers: the Vitest `storybook` project above only checks that stories render.
 
-## Visual regression (Happo)
-
-Happo screenshots the Storybook stories in the light theme on pull requests to `develop` and `main`,
-and on pushes to those branches, which keeps the baseline current. Screenshots are metered, so a run only
-captures the stories its changes can reach and reuses the rest from the baseline:
-`scripts/happo-changed-stories.mjs` follows each story's imports and lists the affected story files.
-To preview what a branch would capture, run `node scripts/happo-changed-stories.mjs origin/develop`.
-A change to `.storybook/`, anything `preview.js` loads (the shared theme CSS), `package.json` or
-`happo.config.mjs` captures everything. CSS scoped only to the dark theme is ignored. Draft PRs are
-skipped. If the baseline ever looks stale, run the Happo workflow by hand from the Actions tab for a full
-capture. Keep stories cheap: each exported story is one screenshot per Happo target.
-
 ## Scope: what this does *not* cover
 
-Full Stack owns unit/function testing (this doc); QA owns the end-to-end system workflows, smoke
-testing, and regression testing (see the wiki's [Team-QA](../../../wiki/Team-QA)) and writes the specs
-in `e2e/`. Load testing and visual regression tooling stay with whichever tool the team adopts
-(see the wiki's [Frontend CI Proposal](../../../wiki/Frontend-CI-Proposal)).
+End-to-end workflows are covered by the Playwright specs in `e2e/`.

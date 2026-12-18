@@ -3,7 +3,7 @@ WORKDIR /build
 COPY pom.xml ./
 COPY src/main/java ./src/main/java
 COPY src/main/resources ./src/main/resources
-RUN rm -f src/main/java/edu/oswego/csc480/rest/dev/DBTest.java
+RUN rm -f src/main/java/com/giftapp/rest/dev/DBTest.java
 RUN mvn -B -DskipTests package dependency:copy-dependencies -DincludeArtifactIds=postgresql -DoutputDirectory=/build/jdbc
 
 FROM icr.io/appcafe/open-liberty:kernel-slim-java21-openj9-ubi-minimal

@@ -22,7 +22,7 @@ frontend/
 │   └── index.js            # shared entry for the public (logged-out) pages
 ├── stories/                # Storybook stories for Carbon, foundations and page layouts
 ├── scripts/                # lint scripts and the HTML partials Vite plugin
-└── (config)                # package.json, vite.config.js, happo.config.mjs, AGENTS.md
+└── (config)                # package.json, vite.config.js, AGENTS.md
 ```
 
 ## Adding a page

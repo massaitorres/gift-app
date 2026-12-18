@@ -1,11 +1,11 @@
 package resource_tests;
 
-import edu.oswego.csc480.entities.User;
-import edu.oswego.csc480.repositories.UserRepository;
-import edu.oswego.csc480.rest.auth.AuthResource;
-import edu.oswego.csc480.rest.auth.LoginRequest;
-import edu.oswego.csc480.security.PasswordService;
-import edu.oswego.csc480.utils.auth.JwtService;
+import com.giftapp.entities.User;
+import com.giftapp.repositories.UserRepository;
+import com.giftapp.rest.auth.AuthResource;
+import com.giftapp.rest.auth.LoginRequest;
+import com.giftapp.security.PasswordService;
+import com.giftapp.utils.auth.JwtService;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.core.Response;

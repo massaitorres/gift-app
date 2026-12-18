@@ -18,22 +18,18 @@
     "test:e2e:live": "playwright test --config=playwright.live.config.js",
     "test:e2e:all": "npm run test:e2e && npm run test:e2e:live",
     "record": "node scripts/record.mjs",
-    "record:live": "playwright codegen --test-id-attribute=data-testid https://gift-app-project.netlify.app",
+    "record:live": "playwright codegen --test-id-attribute=data-testid https://agentic-gift-app.netlify.app",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
     "test:a11y": "test-storybook",
-    "test:happo": "happo",
     "lint:live-isolation": "node scripts/check-live-isolation.mjs",
     "lint:test-ids": "node scripts/check-test-ids.mjs",
-    "lint:carbon": "node scripts/check-carbon-first.mjs && node scripts/check-carbon-attributes.mjs && node scripts/check-pictograms.mjs && node scripts/check-test-ids.mjs",
-    "chromatic": "chromatic --project-token=$CHROMATIC_PROJECT_TOKEN",
-    "happo:a11y": "HAPPO_A11Y=1 happo"
+    "lint:carbon": "node scripts/check-carbon-first.mjs && node scripts/check-carbon-attributes.mjs && node scripts/check-pictograms.mjs && node scripts/check-test-ids.mjs"
   },
   "dependencies": {
     "@carbon/styles": "^1.114.0",
     "@carbon/web-components": "^2.62.0",
-    "@microsoft/clarity": "^1.0.2",
     "lit": "^3.3.3"
   },
   "devDependencies": {
@@ -52,8 +48,6 @@
     "@vitest/coverage-v8": "^4.1.11",
     "@vitest/ui": "^4.1.11",
     "axe-core": "^4.13.0",
-    "chromatic": "^18.7.2",
-    "happo": "^6.19.0",
     "jsdom": "^29.1.1",
     "playwright": "^1.63.0",
     "react": "^19.3.0",

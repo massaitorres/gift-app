@@ -1,10 +1,10 @@
 package resource_tests;
 
-import edu.oswego.csc480.entities.User;
-import edu.oswego.csc480.entities.Person;
-import edu.oswego.csc480.entities.PersonAttribute;
-import edu.oswego.csc480.repositories.UserRepository;
-import edu.oswego.csc480.rest.gift_service.PersonAttributeResource;
+import com.giftapp.entities.User;
+import com.giftapp.entities.Person;
+import com.giftapp.entities.PersonAttribute;
+import com.giftapp.repositories.UserRepository;
+import com.giftapp.rest.gift_service.PersonAttributeResource;
 import jakarta.ws.rs.core.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
