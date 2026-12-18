@@ -82,7 +82,29 @@ switcherTooltipSheet.replaceSync(`
   }
 `);
 
+// cds-pagination is one fixed-height row, so on a phone its items-per-page select and the page
+// buttons run past the screen edge and cannot be reached. Let the row wrap instead.
+const paginationSheet = new CSSStyleSheet();
+paginationSheet.replaceSync(`
+  @media (max-width: 41.99rem) {
+    .cds--pagination {
+      flex-wrap: wrap;
+      block-size: auto;
+      min-block-size: 3rem;
+      padding-block: 0.25rem;
+    }
+    .cds--pagination__left,
+    .cds--pagination__right {
+      flex-wrap: wrap;
+      block-size: auto;
+      min-block-size: 3rem;
+      border-inline-start: 0;
+    }
+  }
+`);
+
 const SHEETS = {
+  "cds-pagination": paginationSheet,
   "cds-side-nav": sideNavSheet,
   "cds-content-switcher-item": contentSwitcherItemSheet,
 };

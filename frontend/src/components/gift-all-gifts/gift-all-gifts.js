@@ -124,7 +124,8 @@ export class GiftAllGifts extends LitElement {
     this._status = "all";
     this._filterOpen = false;
     this._page = 1;
-    this._pageSize = PAGE_SIZES[0];
+    // On a phone start with every gift in one scrolling list; elsewhere start at the first page size.
+    this._pageSize = window.matchMedia?.("(max-width: 41.99rem)").matches ? ALL_GIFTS : PAGE_SIZES[0];
   }
 
   willUpdate(changed) {
