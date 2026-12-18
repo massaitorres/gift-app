@@ -261,12 +261,13 @@ export class GiftDashboard extends LitElement {
           ${iconLoader(ShoppingCartPictogram, { slot: "icon", width: 32, height: 32, "aria-hidden": "true" , fill: "white"})}
           ${this.remindersSupported
             ? html`<div class="reminders">
+                <!-- Carbon shows label-a while on and label-b while off. -->
                 <cds-toggle
                   data-testid="dashboard-reminders-toggle"
                   size="sm"
                   label-text="Order reminders"
-                  label-a="Off"
-                  label-b="On"
+                  label-a="On"
+                  label-b="Off"
                   .toggled=${live(this.remindersOn)}
                   @cds-toggle-changed=${(e) => this._emit("reminders-toggle", { on: e.detail.toggled })}
                 ></cds-toggle>
