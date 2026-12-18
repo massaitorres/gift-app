@@ -57,7 +57,7 @@
     <dataSource jndiName="jdbc/giftapp">
         <jdbcDriver libraryRef="PostgreSQL"/>
         <properties.postgresql
-                serverName="ep-icy-silence-aywepsgr-pooler.c-5.us-east-2.aws.neon.tech"
+                serverName="ep-polished-smoke-bdtqene7-pooler.c-8.us-east-2.aws.neon.tech"
                 portNumber="5432"
                 databaseName="neondb"
                 user="neondb_owner"
