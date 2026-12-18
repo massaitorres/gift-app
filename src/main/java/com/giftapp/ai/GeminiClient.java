@@ -31,7 +31,7 @@ public class GeminiClient {
 
     private static String model() {
         String m = System.getenv("GEMINI_MODEL");
-        return (m == null || m.isBlank()) ? "gemini-2.5-flash" : m;
+        return (m == null || m.isBlank()) ? "gemini-3.5-flash-lite" : m;
     }
 
     /**
