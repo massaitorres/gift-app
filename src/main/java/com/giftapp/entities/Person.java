@@ -44,7 +44,11 @@ public class Person {
         return user;
     }
     public String getFullName() {
-        return fullName;
+        if (fullName != null && !fullName.isBlank()) return fullName;
+        String first = firstName == null ? "" : firstName.trim();
+        String last = lastName == null ? "" : lastName.trim();
+        String joined = (first + " " + last).trim();
+        return joined.isEmpty() ? null : joined;
     }
     public String getFirstName() {
         return firstName;

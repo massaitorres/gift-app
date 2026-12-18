@@ -68,6 +68,11 @@ export class GiftDashboard extends LitElement {
     notificationTheme,
     pageContentStyles,
     css`
+      /* Same gap under the reminders button as under a row's store links, before the next rule. */
+      .reminders {
+        padding-block-end: var(--cds-spacing-05, 1rem);
+      }
+
       .grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -243,8 +248,8 @@ export class GiftDashboard extends LitElement {
         >
           ${iconLoader(ShoppingCartPictogram, { slot: "icon", width: 32, height: 32, "aria-hidden": "true" , fill: "white"})}
           ${this.canAskReminders
-            ? html`<cds-button data-testid="dashboard-reminders-button" kind="tertiary" size="sm"
-                @click=${() => this._emit("enable-reminders")}>Turn on reminders</cds-button>`
+            ? html`<div class="reminders"><cds-button data-testid="dashboard-reminders-button" kind="tertiary" size="sm"
+                @click=${() => this._emit("enable-reminders")}>Turn on reminders</cds-button></div>`
             : nothing}
           ${toBuy.slice(0, MAX_ROWS).map(
             (g, i) => html`
