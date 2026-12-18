@@ -37,12 +37,19 @@ sheet.replaceSync(
 // fallback keeps Carbon's own width if the token isn't loaded.
 const sideNavSheet = new CSSStyleSheet();
 sideNavSheet.replaceSync(`
-  .cds--side-nav,
   .cds--side-nav--expanded {
     box-sizing: border-box;
     inline-size: var(--side-nav-width, 16rem);
     max-inline-size: var(--side-nav-width, 16rem);
     border-inline-end: 1px solid var(--cds-border-subtle);
+  }
+  /* Closed (below the large breakpoint, until the header menu button opens it): fully hidden, no
+     width and no border. Without this the width above would also hold the closed panel open. */
+  .cds--side-nav:not(.cds--side-nav--expanded) {
+    inline-size: 0;
+    max-inline-size: 0;
+    border-inline-end: 0;
+    overflow: hidden;
   }
 `);
 
