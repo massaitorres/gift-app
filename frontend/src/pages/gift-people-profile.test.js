@@ -20,7 +20,7 @@ function fakeApi(onPost) {
       state.posts.push(JSON.parse(options.body));
       return onPost(state);
     }
-    if (path.endsWith("/buy-plan") || path.endsWith("/gift-ratings")) return []; // advisory assistant reads
+    if (path.endsWith("/buy-plan") || path.includes("/gift-ratings/")) return []; // advisory assistant reads
     state.gets += 1;
     return { id: 5, fullName: "Ada Lovelace", gifts: structuredClone(state.gifts) };
   });

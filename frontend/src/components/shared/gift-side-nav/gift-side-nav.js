@@ -21,11 +21,27 @@ const links = [
 export class SideNav extends LitElement {
   static properties = {
     active: { type: String },
+    _wide: { state: true },
   };
 
   constructor() {
     super();
     this.active = "dashboard";
+    // At Carbon's large breakpoint (66rem) and up the nav is always shown. Below it, the nav is a
+    // slide-over that starts closed and is opened by the header's menu button.
+    this._query = window.matchMedia?.("(min-width: 66rem)") ?? null;
+    this._wide = this._query ? this._query.matches : true;
+    this._onQuery = event => { this._wide = event.matches; };
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this._query?.addEventListener("change", this._onQuery);
+  }
+
+  disconnectedCallback() {
+    this._query?.removeEventListener("change", this._onQuery);
+    super.disconnectedCallback();
   }
 
   createRenderRoot() {
@@ -57,7 +73,7 @@ export class SideNav extends LitElement {
 
   render() {
     return html`
-      <cds-side-nav data-testid="side-nav" expanded collapse-mode="fixed" aria-label="Gift App sidebar">
+      <cds-side-nav data-testid="side-nav" ?expanded=${this._wide} collapse-mode="responsive" aria-label="Gift App sidebar">
         <cds-side-nav-items>
           ${links.map(([item, icon]) => this._link(item, icon))}
         </cds-side-nav-items>

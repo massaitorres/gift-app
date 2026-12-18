@@ -127,3 +127,29 @@
   max-inline-size: 9rem;
   white-space: normal;
 }
+
+/* Below Carbon's large breakpoint (66rem) the side nav becomes a slide-over opened from the header
+   menu button, so the content uses the full width and tighter spacing. */
+@media (max-width: 65.99rem) {
+  .page-main {
+    margin-inline-start: 0;
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 41.99rem) {
+  .page-main {
+    padding: 0.75rem;
+    padding-block-end: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Large desktops: keep long pages readable instead of stretching edge to edge. */
+@media (min-width: 99rem) {
+  .page-main > * {
+    inline-size: 100%;
+    max-inline-size: 90rem;
+    margin-inline: auto;
+  }
+}

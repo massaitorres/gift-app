@@ -53,6 +53,10 @@ export class NavHeader extends LitElement {
 
     return html`
           <cds-header data-testid="nav-header" aria-label="${this.productName} header">
+            ${signedIn ? html`<cds-header-menu-button
+                data-testid="nav-header-menu-button"
+                button-label-active="Close menu"
+                button-label-inactive="Open menu"></cds-header-menu-button>` : nothing}
             <cds-header-name prefix=""
               >${this.productName}</cds-header-name>
             <!-- Slot for slotted navigation content; pages can supply custom nav or leave empty -->

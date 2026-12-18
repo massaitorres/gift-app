@@ -5,7 +5,7 @@ import { apiFetch } from "./client.js";
 /** Per-gift fit for one person: [{ giftId, rating: "strong"|"partial"|"miss", reason }] */
 export function loadGiftRatings(userId, personId) {
   return apiFetch(
-    `/user/${encodeURIComponent(userId)}/person/${encodeURIComponent(personId)}/gift-ratings`
+    `/user/${encodeURIComponent(userId)}/gift-ratings/${encodeURIComponent(personId)}`
   );
 }
 

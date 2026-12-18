@@ -38,7 +38,7 @@ public class AiResource {
     private UserRepository userRepository;
 
     @GET
-    @Path("/person/{pid}/gift-ratings")
+    @Path("/gift-ratings/{pid}")
     public Response ratings(@PathParam("user_id") Integer uid, @PathParam("pid") Integer pid) {
         Optional<User> user = userRepository.findById(uid);
         if (user.isEmpty()) return Response.status(Response.Status.NOT_FOUND).build();

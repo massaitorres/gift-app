@@ -18,7 +18,7 @@ function fakeApi(onPut) {
       return null;
     }
     if (path.endsWith("/wished_items")) return [];
-    if (path.endsWith("/buy-plan") || path.endsWith("/gift-ratings")) return []; // advisory assistant reads
+    if (path.endsWith("/buy-plan") || path.includes("/gift-ratings/")) return []; // advisory assistant reads
     state.gets += 1;
     return {
       fullName: "Test User",
@@ -150,7 +150,7 @@ describe("dashboard add dialogs", () => {
         return onPost();
       }
       if (path.endsWith("/wished_items")) return [];
-      if (path.endsWith("/buy-plan") || path.endsWith("/gift-ratings")) return []; // advisory assistant reads
+      if (path.endsWith("/buy-plan") || path.includes("/gift-ratings/")) return []; // advisory assistant reads
     state.gets += 1;
       return { fullName: "Test User", people: [{ id: 1, fullName: "Alex", gifts: [] }] };
     });
