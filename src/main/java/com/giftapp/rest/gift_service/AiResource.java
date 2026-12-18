@@ -6,7 +6,6 @@ import com.giftapp.ai.GiftRater;
 import com.giftapp.entities.Gift;
 import com.giftapp.entities.Person;
 import com.giftapp.entities.User;
-import com.giftapp.entities.UserAttribute;
 import com.giftapp.repositories.UserRepository;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
@@ -53,17 +52,7 @@ public class AiResource {
         }
         try {
             List<Map<String, Object>> out = new ArrayList<>();
-            // Like the person profile, use the preferences the person entered in their own account when
-            // their email matches a registered user.
-            UserAttribute linked = null;
-            String email = person.getEmail();
-            if (email != null && !email.isBlank()) {
-                Optional<User> match = userRepository.findByEmail(email.trim());
-                if (match.isPresent() && match.get().getAttributes() != null && !match.get().getAttributes().isEmpty()) {
-                    linked = match.get().getAttributes().get(0);
-                }
-            }
-            for (GiftRater.Rating r : GiftRater.rate(person, linked)) {
+            for (GiftRater.Rating r : GiftRater.rate(person)) {
                 Map<String, Object> m = new LinkedHashMap<>();
                 m.put("giftId", r.giftId());
                 m.put("rating", r.rating());
