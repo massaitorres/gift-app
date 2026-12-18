@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /** The assistant: per-gift ratings for a recipient, and a buy plan across all of a user's gifts. */
-@Path("/user/{user_id}")
+@Path("/assistant/user/{user_id}")
 @Produces(MediaType.APPLICATION_JSON)
 @RolesAllowed("user")
 public class AiResource {

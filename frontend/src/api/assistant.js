@@ -5,13 +5,13 @@ import { apiFetch } from "./client.js";
 /** Per-gift fit for one person: [{ giftId, rating: "strong"|"partial"|"miss", reason }] */
 export function loadGiftRatings(userId, personId) {
   return apiFetch(
-    `/user/${encodeURIComponent(userId)}/gift-ratings/${encodeURIComponent(personId)}`
+    `/assistant/user/${encodeURIComponent(userId)}/gift-ratings/${encodeURIComponent(personId)}`
   );
 }
 
 /** Unpurchased gifts with buy-by date and store links, soonest first. */
 export function loadBuyPlan(userId) {
-  return apiFetch(`/user/${encodeURIComponent(userId)}/buy-plan`);
+  return apiFetch(`/assistant/user/${encodeURIComponent(userId)}/buy-plan`);
 }
 
 const FIT_LABELS = { strong: "Strong fit", partial: "Partial fit", miss: "Miss" };
