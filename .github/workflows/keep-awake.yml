@@ -1,0 +1,25 @@
+# Pings the live app so the free Render instance does not go to sleep (it sleeps after about
+# 15 idle minutes). The request goes through the public site, which proxies /api to the backend.
+name: Keep backend awake
+
+on:
+  schedule:
+    # Every 10 minutes. GitHub can start scheduled runs a few minutes late, so this stays well
+    # inside the 15 minute idle limit.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the app
+        run: |
+          # A cold backend can take a few minutes to answer; the request still wakes it, so a
+          # slow or failed answer is not treated as a failed run.
+          curl --silent --show-error --max-time 120 --retry 2 --retry-delay 20 \
+            --output /dev/null --write-out "ping status: %{http_code}\n" \
+            https://agentic-gift-app.netlify.app/api/ping || true
